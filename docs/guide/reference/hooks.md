@@ -32,8 +32,13 @@ overrides:
 ## 보안 · 안전
 
 ### secret-guard `preToolUse`
-파일 저장(`Write`, `Edit`) 전에 **API 키·시크릿 패턴을 감지하면 실행을 차단**합니다.  
-`.env` 파일은 검사 대상에서 제외됩니다.
+파일 저장(Claude `Write`·`Edit`, Codex `apply_patch`) 전에 **API 키·시크릿 패턴을 감지하면 실행을 차단**합니다.  
+경로에 `.env`가 들어간 파일(`.env`, `.env.local`, `.env.example` 등)은 검사 대상에서 제외됩니다.
+
+차단 패턴: AWS 액세스 키(`AKIA…`), GitHub 토큰(`ghp_`, `ghs_`, `github_pat_`), OpenAI 키(`sk-`, `sk-proj-`), Slack 토큰(`xox…`), PEM 개인키 헤더(`-----BEGIN … PRIVATE KEY`)
+
+- Codex `apply_patch`는 패치에서 추가되는 줄만 검사하므로, 시크릿을 지우는 패치는 차단하지 않습니다.
+- 문서나 테스트 픽스처에 PEM 개인키 헤더를 적으면 차단됩니다. 필요하면 해당 파일은 직접 작성합니다.
 
 **적용 대상**: 모든 프로젝트
 
