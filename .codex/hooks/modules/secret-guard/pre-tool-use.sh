@@ -17,15 +17,20 @@ if [[ "$TOOL_NAME" == "Write" ]] || [[ "$TOOL_NAME" == "Edit" ]] || [[ "$TOOL_NA
         "github_pat_[A-Za-z0-9_]{82}"
         "sk-[A-Za-z0-9]{48}"
         "sk-proj-[A-Za-z0-9_-]{50,}"
-        "-----BEGIN[[:space:]]*(RSA[[:space:]]*|EC[[:space:]]*|OPENSSH[[:space:]]*)?PRIVATE KEY-----"
+        "-----BEGIN[[:space:]][A-Z0-9 ]*PRIVATE KEY"
         "xox[baprs]-[A-Za-z0-9-]+"
     )
 
     for pattern in "${PATTERNS[@]}"; do
-        if echo "$CONTENT" | grep -qE -e "$pattern"; then
+        # 패턴과 내용이 '-'로 시작해도 옵션으로 해석되지 않도록 -e와 printf를 쓴다
+        printf '%s\n' "$CONTENT" | grep -qE -e "$pattern"
+        status=$?
+        if [[ $status -eq 0 ]]; then
             echo "[Hook] Potential secret detected in $(basename "$FILE_PATH"). Pattern: $pattern" >&2
             echo '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"Possible secret or credential detected in the file content. Review before writing."}}'
             exit 0
+        elif [[ $status -gt 1 ]]; then
+            echo "[Hook] secret-guard: grep failed (exit $status), pattern not checked: $pattern" >&2
         fi
     done
 fi
