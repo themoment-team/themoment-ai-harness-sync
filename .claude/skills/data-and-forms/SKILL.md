@@ -87,7 +87,7 @@ export const UserDetails = ({ userId }: { userId: string }) => {
 - Add per-screen options by spreading: `useQuery({ ...userQueries.detail(id), select: (user) => user.nickname, enabled: Boolean(id) })`.
 - Write a custom read hook only when it carries logic: combining queries, a derived value that always comes with the data, or wiring to other hooks such as the router or auth state. Use the factory options inside it.
 - To fetch ahead without rendering the data (for example on link hover), call `queryClient.query(userQueries.detail(id)).catch(noop)` from the event handler instead of mounting `useQuery`.
-- `queryClient.query` needs `@tanstack/query-core` 5.102.0 or later; check the installed version with `npm ls @tanstack/query-core`. On older versions, use `fetchQuery` where this guide calls `query` without `.catch(noop)`, and `prefetchQuery` where it adds `.catch(noop)`; both take the same options.
+- `queryClient.query` needs `@tanstack/query-core` 5.102.0 or later; confirm the installed version in the app's lockfile or with `pnpm ls @tanstack/query-core`. On older versions, use `fetchQuery` where this guide calls `query` without `.catch(noop)`, and `prefetchQuery` where it adds `.catch(noop)`, and drop the `noop` import; both take the same options.
 - With Suspense, read several queries that are not already in the cache through `useSuspenseQueries`, or give each `useSuspenseQuery` its own child component under the Suspense boundary. Sibling `useSuspenseQuery` calls in one component suspend one at a time, so each uncached request starts only after the previous one resolves. Data hydrated from a server prefetch does not suspend, so siblings reading it are fine.
 
 ## RSC prefetch and HydrationBoundary
