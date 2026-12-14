@@ -7,11 +7,15 @@ if [[ "$TOOL_NAME" != "apply_patch" ]]; then
     exit 0
 fi
 
-# 추가되는 줄만 검사하고, .env 파일에 추가되는 줄은 제외한다
+# 추가되는 줄만 검사하고, .env, .env.local 같은 dotenv 파일에 추가되는 줄은 제외한다
 PATCH=$(echo "$INPUT" | jq -r '.tool_input.command // .tool_input.patch // empty')
 CONTENT=$(printf '%s\n' "$PATCH" | awk '
-    /^\*\*\* (Add|Update) File: / { file = $0; sub(/^\*\*\* (Add|Update) File: /, "", file); skip = index(file, ".env") > 0; next }
-    /^\*\*\* Move to: /           { file = $0; sub(/^\*\*\* Move to: /, "", file); skip = index(file, ".env") > 0; next }
+    function is_dotenv(path,    n, parts) {
+        n = split(path, parts, "/")
+        return parts[n] == ".env" || index(parts[n], ".env.") == 1
+    }
+    /^\*\*\* (Add|Update) File: / { file = $0; sub(/^\*\*\* (Add|Update) File: /, "", file); skip = is_dotenv(file); next }
+    /^\*\*\* Move to: /           { file = $0; sub(/^\*\*\* Move to: /, "", file); skip = is_dotenv(file); next }
     /^\+/ && !skip                { print substr($0, 2) }
 ')
 

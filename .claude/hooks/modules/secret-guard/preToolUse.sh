@@ -4,7 +4,9 @@ TOOL_NAME=$(echo "$INPUT" | jq -r '.tool_name')
 if [[ "$TOOL_NAME" == "Write" ]] || [[ "$TOOL_NAME" == "Edit" ]]; then
     CONTENT=$(echo "$INPUT" | jq -r '.tool_input.content // .tool_input.new_string // empty')
     FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty')
-    if [[ "$FILE_PATH" == *.env* ]] || [[ "$(basename "$FILE_PATH")" == ".env" ]]; then
+    # .env, .env.local 같은 dotenv 파일만 제외한다 (app.environment.ts 등은 검사)
+    FILE_NAME=$(basename "$FILE_PATH")
+    if [[ "$FILE_NAME" == ".env" ]] || [[ "$FILE_NAME" == .env.* ]]; then
         exit 0
     fi
     PATTERNS=(

@@ -33,7 +33,7 @@ overrides:
 
 ### secret-guard `preToolUse`
 파일 저장(Claude `Write`·`Edit`, Codex `apply_patch`) 전에 **API 키·시크릿 패턴을 감지하면 실행을 차단**합니다.  
-경로에 `.env`가 들어간 파일(`.env`, `.env.local`, `.env.example` 등)은 검사 대상에서 제외됩니다.
+파일 이름이 `.env`이거나 `.env.`로 시작하는 파일(`.env`, `.env.local`, `.env.example` 등)은 검사 대상에서 제외됩니다. `app.environment.ts`, `prod.env`처럼 이름에 `env`가 들어가기만 한 파일은 검사합니다.
 
 차단 패턴: AWS 액세스 키(`AKIA…`), GitHub 토큰(`ghp_`, `ghs_`, `github_pat_`), OpenAI 키(`sk-`, `sk-proj-`), Slack 토큰(`xox…`), PEM 개인키 헤더(`-----BEGIN … PRIVATE KEY`)
 
