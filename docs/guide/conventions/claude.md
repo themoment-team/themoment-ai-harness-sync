@@ -146,7 +146,7 @@ dispatcher가 런타임에 `modules/` 디렉토리를 스캔하여 모듈을 자
 | 파일 (타깃 레포 기준) | 실행 시점 |
 |----------------------|----------|
 | `.claude/hooks/sessionStart.sh` | 세션 시작, `/clear`, 컨텍스트 압축 직후 |
-| `.claude/hooks/preToolUse.sh` | 모든 도구 실행 전 |
+| `.claude/hooks/preToolUse.sh` | Bash·Edit·Write 실행 전 |
 | `.claude/hooks/postToolUse.sh` | Edit·Write 실행 후 |
 
 ### 모듈 작성 규칙
