@@ -40,25 +40,25 @@ order: 70
 
 ## config.toml
 
-모델, 승인 정책, 훅 활성화 등 Codex 전역 동작을 설정합니다.
+다음은 타깃 저장소의 `.codex/config.toml`로 배포하는 프로젝트 설정입니다.
 
 ```toml
-model = "..."
-model_reasoning_effort = "high"
 web_search = "live"
-
-[approval]
-policy = "on-request"
-
-[shell]
-login_shell_allowed = true
-
+sandbox_mode = "workspace-write"
+project_doc_max_bytes = 32768
+[sandbox_workspace_write]
+network_access = true
 [features]
-hooks = true   # 훅 모듈 사용 시 반드시 true
+hooks = true
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp"]
 ```
 
 - 프로젝트 공통 설정만 포함
 - API 키·시크릿 절대 포함 금지
+
+Codex CLI 0.173.0에서 최상위 설정 `allow_login_shell`의 기본값은 `true`입니다. 셸 도구 호출에서 `login`을 생략하면 로그인 셸을 사용하고, `login = false`로 호출하면 비로그인 셸을 사용합니다. 최상위 설정을 `false`로 바꾸면 생략 시 비로그인 셸을 사용하고 `login = true` 요청은 거부합니다. 훅과 MCP 서버에 필요한 실행 파일은 각 프로세스의 실행 환경에서 확인하세요. [공식 설정 스키마](https://github.com/openai/codex/blob/rust-v0.173.0/codex-rs/core/config.schema.json#L8025-L8028)
 
 ## hooks.json
 
